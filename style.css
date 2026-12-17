@@ -213,8 +213,12 @@ a.card:hover { text-decoration: none; border-color: var(--accent); transform: tr
   .tools { margin-left: 0; }
 }
 
-body {
-  background-color: var(--bg);
+body { background-color: var(--bg); }
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: -1;
+  height: 100vh; height: 100lvh;
+  pointer-events: none;
+  will-change: transform;
   background-image:
     radial-gradient(ellipse 80% 60% at 50% 35%, rgba(255, 255, 255, .025), transparent 70%),
     radial-gradient(ellipse 120% 80% at 50% 110%, rgba(0, 0, 0, .2), transparent 60%),
@@ -222,7 +226,6 @@ body {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .08 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: auto, auto, cover, 200px 200px;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-  background-attachment: fixed;
 }
 ::selection { background: rgba(244, 220, 122, .3); }
 
